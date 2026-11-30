@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz2Box: i giochi di Vox 2 Box</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page hub">
+    <h1>Quiz2Box</h1>
+    <p class="lead">I giochi delle puntate di Vox 2 Box, con le domande lette in onda. Si gioca da soli o con un conduttore che legge dallo schermo.</p>
+
+    <nav class="formation" aria-label="Giochi">
+      <a href="passa2box.html" class="magnet-0">
+        <span class="disc" aria-hidden="true">A–Z</span>
+        <h2>Passa2Box</h2>
+        <p>Una ruota di 21 lettere, tre minuti, e si può dire passaparola.</p>
+        <span class="count" id="count-p2b"></span>
+      </a>
+      <a href="quiz2box.html" class="magnet-1">
+        <span class="disc" aria-hidden="true">5</span>
+        <h2>Quiz2Box classico</h2>
+        <p>Campione contro sfidante su cinque domande, ci si prenota col pulsantone.</p>
+        <span class="count" id="count-q2b"></span>
+      </a>
+      <a href="misterioso.html" class="magnet-2">
+        <span class="disc" aria-hidden="true">?</span>
+        <h2>Giocatore misterioso</h2>
+        <p>Zona e decennio, poi partite, compagni e parole. Fuoco o acqua?</p>
+        <span class="count" id="count-mis"></span>
+      </a>
+    </nav>
+
+    <p class="muted">Domande e risposte vengono da trascrizioni automatiche dell'audio: dove la trascrizione è incerta la pagina lo segnala.</p>
+  </main>
+
+  <script src="data/passa2box.js"></script>
+  <script src="data/quiz2box.js"></script>
+  <script src="data/misterioso.js"></script>
+  <script>
+    (function () {
+      var d = window.Q2B_DATA || {};
+      function put(id, text) { var e = document.getElementById(id); if (e) e.textContent = text; }
+      if (d.passa2box) put('count-p2b', d.passa2box.wheels.length + ' ruote');
+      if (d.quiz2box) put('count-q2b', d.quiz2box.categories.length + ' categorie');
+      if (d.misterioso) put('count-mis', d.misterioso.players.length + ' giocatori');
+    })();
+  </script>
+</body>
+</html>
