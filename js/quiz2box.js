@@ -74,7 +74,6 @@
         ui.clear(reveal).appendChild(el('div', {}, [
           guessed ? el('p', { class: 'muted', text: 'Hai risposto: ' + guessed + (auto ? ' (sembra giusta)' : '') }) : null,
           answerBlock(q),
-          ui.notesToggle(q),
           el('p', { text: 'Quanti punti ti dai?' }),
           el('div', { class: 'btn-row' }, [
             el('button', { class: 'btn right', text: '1 punto', onclick: function () { give(1); } }),
@@ -186,10 +185,8 @@
       sb.highlight(null);
       status.textContent = 'Domanda chiusa';
       ui.clear(actions).appendChild(el('button', { class: 'btn primary', text: opts.nextLabel || 'Prossima domanda', onclick: onClosed }));
-      reveal.hidden = false;
     }
 
-    var reveal = el('div', { hidden: true }, [ui.notesToggle(q)]);
     ui.clear(app);
     app.appendChild(el('p', { class: 'muted', text: opts.title }));
     sb = ui.scoreboard(app, players, {
@@ -201,7 +198,6 @@
       el('p', { class: 'question', text: q.question }),
       ui.sourceLine(q),
       el('div', { class: 'host-only' }, [el('div', { class: 'label', text: 'Risposta (solo conduttore)' }), answerBlock(q)]),
-      reveal,
       status,
       actions
     ]));

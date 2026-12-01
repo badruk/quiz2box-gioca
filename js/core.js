@@ -120,16 +120,9 @@
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
-  function warningFor(item) {
-    if (item.answer_stated === false) return 'Risposta dedotta, non detta in puntata';
-    if (item.confidence === 'bassa') return 'Trascrizione incerta';
-    if (item.confidence === 'media') return 'Trascrizione da verificare';
-    return null;
-  }
-
   return {
     normalize: normalize, levenshtein: levenshtein, matchAnswer: matchAnswer,
     shuffle: shuffle, pick: pick, createBuzzer: createBuzzer, createTicker: createTicker,
-    formatTime: formatTime, warningFor: warningFor
+    formatTime: formatTime
   };
 });

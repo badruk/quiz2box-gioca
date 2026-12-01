@@ -117,9 +117,6 @@ body.host .question { font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
 .host-only { border: 2px dashed var(--yellow); border-radius: 8px; padding: 0.5rem 0.8rem; margin: 0.6rem 0; }
 .host-only > .label { font-size: 0.85rem; color: var(--yellow); }
 .source { font-size: 0.9rem; color: var(--chalk-dim); margin: 0.4rem 0 0; }
-.warning { display: inline-block; margin-left: 0.6rem; padding: 0 0.45rem; border-radius: 4px; background: var(--yellow); color: var(--board-deep); font-weight: 600; }
-.notes-box { margin-top: 0.5rem; }
-.notes { font-size: 0.95rem; color: var(--chalk-dim); }
 .answer-form { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 0.8rem 0; }
 .answer-form input[type=text] { flex: 1 1 14rem; }
 .verdict { font: 700 1.8rem var(--display); margin: 0.6rem 0; }
@@ -215,8 +212,6 @@ ul.plain { list-style: none; padding: 0; margin: 0; }
 /* Giocatore misterioso */
 .mystery-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
 .mystery-zone { font: 700 clamp(1.8rem, 5vw, 2.8rem) var(--display); margin: 0; }
-.warning-line { margin: 0.3rem 0 0; }
-.warning-line .warning { margin-left: 0; }
 .mystery-value { display: flex; align-items: baseline; gap: 0.4rem; }
 .mystery-value strong { font: 700 clamp(3rem, 9vw, 5rem) var(--display); color: var(--yellow); font-variant-numeric: tabular-nums; line-height: 1; }
 .clue-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; }
@@ -227,3 +222,30 @@ body.host .clue-col li { font-size: 1.35rem; }
 .turn-line h3 { margin: 0; }
 .answer-form select { flex: 0 1 16rem; }
 @media (max-width: 720px) { .clue-board { grid-template-columns: 1fr; } }
+
+/* Archivio */
+.archive-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.8rem 1rem; margin: 1.5rem 0 0.5rem; }
+.archive-filters .field { display: flex; flex-direction: column; gap: 0.25rem; font: 600 0.9rem var(--display); color: var(--chalk-dim); }
+.archive-filters .field.grow { flex: 1 1 16rem; }
+.archive-filters input[type=search] {
+  font: 1.1rem var(--text); padding: 0.5rem 0.7rem; border-radius: 8px;
+  border: 2px solid var(--board-line); background: var(--board-deep); color: var(--chalk);
+}
+.archive-filters input[type=search]:focus { border-color: var(--yellow); outline: none; }
+.archive-filters .check { display: flex; align-items: center; gap: 0.4rem; padding-bottom: 0.6rem; color: var(--chalk-dim); }
+.arch-card { padding: 1rem 1.2rem; }
+.arch-meta { display: flex; align-items: center; gap: 0.6rem; margin: 0; font: 600 0.95rem var(--display); color: var(--yellow); }
+.arch-letter { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--yellow); color: var(--board-deep); font-size: 1.1rem; }
+.arch-question { font-size: 1.15rem; margin: 0.5rem 0; }
+.arch-answer-text { font: 700 1.25rem var(--display); color: var(--mint); margin: 0.3rem 0; }
+.arch-items { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; columns: 2 14rem; }
+.arch-clues { margin: 0.4rem 0; display: grid; gap: 0.2rem; }
+.arch-clues div { display: flex; gap: 0.6rem; }
+.arch-clues dt { font: 600 0.95rem var(--display); color: var(--chalk-dim); min-width: 5.5rem; }
+.arch-clues dd { margin: 0; }
+.arch-reveal { display: none; }
+body.hide-answers .arch-reveal { display: inline-block; }
+body.hide-answers .arch-card:not(.open) .arch-answer { display: none; }
+.archive-link { font: 600 1.15rem var(--display); margin-top: 4rem; }
+.archive-filters .field { min-width: 0; max-width: 100%; }
+.archive-filters select { max-width: 100%; }

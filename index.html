@@ -32,12 +32,13 @@
       </a>
     </nav>
 
-    <p class="muted">Domande e risposte vengono da trascrizioni automatiche dell'audio: dove la trascrizione è incerta la pagina lo segnala.</p>
+    <p class="archive-link"><a href="archivio.html">Sfoglia l'archivio di tutte le domande e risposte</a> <span class="muted" id="count-arc"></span></p>
   </main>
 
   <script src="data/passa2box.js"></script>
   <script src="data/quiz2box.js"></script>
   <script src="data/misterioso.js"></script>
+  <script src="data/archivio.js"></script>
   <script>
     (function () {
       var d = window.Q2B_DATA || {};
@@ -45,6 +46,7 @@
       if (d.passa2box) put('count-p2b', d.passa2box.wheels.length + ' ruote');
       if (d.quiz2box) put('count-q2b', d.quiz2box.categories.length + ' categorie');
       if (d.misterioso) put('count-mis', d.misterioso.players.length + ' giocatori');
+      if (d.archivio) put('count-arc', '(' + d.archivio.items.length + ' domande)');
     })();
   </script>
 </body>

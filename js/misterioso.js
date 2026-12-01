@@ -45,8 +45,7 @@
     return el('div', {}, [
       el('div', { class: 'mystery-head' }, [
         el('div', {}, [
-          el('p', { class: 'mystery-zone', text: p.zona + ', ' + p.decennio }),
-          p.zona_note ? el('p', { class: 'warning-line' }, [el('span', { class: 'warning', text: 'Zona: ' + p.zona_note })]) : null
+          el('p', { class: 'mystery-zone', text: p.zona + ', ' + p.decennio })
         ]),
         el('div', { class: 'mystery-value' }, [el('span', { class: 'muted', text: 'vale' }), el('strong', { text: String(M.value(manche)) })])
       ]),
@@ -74,8 +73,7 @@
       el('p', { class: 'muted', text: 'Nazionale: ' + p.nationality }),
       el('div', {}, rest),
       p.hints && p.hints.length ? el('p', { class: 'muted', text: 'Detto in puntata: ' + p.hints.join('; ') }) : null,
-      ui.sourceLine(p),
-      ui.notesToggle(p)
+      ui.sourceLine(p)
     ]);
   }
 

@@ -13,7 +13,7 @@
     '<li>Ogni risposta esatta vale 1 punto, gli errori 0. Vale la risposta prevista da chi ha scritto la ruota.</li>' +
     '<li>Con conduttore: lo sfidante sceglie fra Ruota 1 e Ruota 2 e gioca per primo. Vince chi fa più esatte; a parità chi ha avanzato più secondi; se ancora pari, rigori.</li>' +
     '<li>Rigori: senza tempo, una lettera a testa alternati; vince il primo che arriva a 3, con diritto di replica per chi tira per secondo.</li>' +
-    '<li>Le lettere perse nelle trascrizioni compaiono già annullate.</li>' +
+    '<li>Le lettere di cui non si conosce la definizione compaiono già annullate.</li>' +
     '</ul>');
 
   function setKeys(handler) {
@@ -229,7 +229,7 @@
           el('span', { class: 'muted', text: round.status[l] === 'wrong' ? 'sbagliata' : round.status[l] === 'void' ? 'annullata' : 'non data' })]),
         el('p', { text: it.question }),
         el('p', { class: 'answer', text: it.answer }),
-        ui.sourceLine(it), ui.notesToggle(it)
+        ui.sourceLine(it)
       ]);
     }));
   }

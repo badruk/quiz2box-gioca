@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archivio domande · Quiz2Box</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <h1>Archivio</h1>
+      <a class="home" href="index.html">Tutti i giochi</a>
+    </header>
+    <p class="lead muted">Tutte le domande e le risposte dei giochi di Vox 2 Box, puntata per puntata.</p>
+    <form class="archive-filters" id="filters" role="search">
+      <label class="field grow"><span>Cerca</span>
+        <input type="search" id="q" placeholder="giocatore, squadra, parola…" autocomplete="off"></label>
+      <label class="field"><span>Gioco</span><select id="game"></select></label>
+      <label class="field"><span>Ordine</span>
+        <select id="order"><option value="old">Dalla più vecchia</option><option value="new">Dalla più recente</option></select></label>
+      <label class="check"><input type="checkbox" id="show" checked> Mostra le risposte</label>
+    </form>
+    <p class="muted" id="count" aria-live="polite"></p>
+    <div id="list"></div>
+    <div class="btn-row"><button class="btn ghost" id="more" hidden>Mostra altre</button></div>
+  </main>
+  <script src="data/archivio.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/archivio.js"></script>
+</body>
+</html>

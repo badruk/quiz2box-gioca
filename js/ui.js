@@ -132,19 +132,7 @@
   }
 
   function sourceLine(item) {
-    var parts = [episodeLabel(item.episode) + ' del ' + formatDate(item.date)];
-    if (item.author) parts.push('di ' + item.author);
-    var w = Q2B.warningFor(item);
-    return el('p', { class: 'source' }, [parts.join(', '), w ? el('span', { class: 'warning', text: w }) : null]);
-  }
-
-  function notesToggle(item) {
-    if (!item.notes) return el('span');
-    var body = el('p', { class: 'notes', hidden: true, text: item.notes });
-    var btn = el('button', { class: 'btn tiny ghost', 'aria-expanded': 'false', text: 'Note sulla trascrizione', onclick: function () {
-      body.hidden = !body.hidden; btn.setAttribute('aria-expanded', String(!body.hidden));
-    } });
-    return el('div', { class: 'notes-box' }, [btn, body]);
+    return el('p', { class: 'source', text: episodeLabel(item.episode) + ' del ' + formatDate(item.date) });
   }
 
   function rulesPanel(container, html) {
@@ -162,7 +150,7 @@
 
   Q2B.ui = {
     el: el, clear: clear, chooseMode: chooseMode, setupPlayers: setupPlayers, scoreboard: scoreboard,
-    listenKeys: listenKeys, beep: beep, sourceLine: sourceLine, notesToggle: notesToggle,
+    listenKeys: listenKeys, beep: beep, sourceLine: sourceLine,
     rulesPanel: rulesPanel, ticker: ticker, formatDate: formatDate, episodeLabel: episodeLabel
   };
 })(this);
