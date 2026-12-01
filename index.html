@@ -30,6 +30,12 @@
         <p>Zona e decennio, poi partite, compagni e parole. Fuoco o acqua?</p>
         <span class="count" id="count-mis"></span>
       </a>
+      <a href="altri.html" class="magnet-3">
+        <span class="disc" aria-hidden="true">+</span>
+        <h2>Altri giochi</h2>
+        <p>Sacchi o Salvini, Il mare d'inverno, Musetto davanti, Cronologie e tutti gli altri.</p>
+        <span class="count" id="count-alt"></span>
+      </a>
     </nav>
 
     <p class="archive-link"><a href="archivio.html">Sfoglia l'archivio di tutte le domande e risposte</a> <span class="muted" id="count-arc"></span></p>
@@ -39,6 +45,7 @@
   <script src="data/quiz2box.js"></script>
   <script src="data/misterioso.js"></script>
   <script src="data/archivio.js"></script>
+  <script src="data/altri.js"></script>
   <script>
     (function () {
       var d = window.Q2B_DATA || {};
@@ -46,6 +53,7 @@
       if (d.passa2box) put('count-p2b', d.passa2box.wheels.length + ' ruote');
       if (d.quiz2box) put('count-q2b', d.quiz2box.categories.length + ' categorie');
       if (d.misterioso) put('count-mis', d.misterioso.players.length + ' giocatori');
+      if (d.altri) put('count-alt', d.altri.formats.length + ' giochi');
       if (d.archivio) put('count-arc', '(' + d.archivio.items.length + ' domande)');
     })();
   </script>
